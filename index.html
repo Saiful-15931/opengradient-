@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenGradient Community Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050810;
+    --surface: #0d1220;
+    --border: #1a2540;
+    --accent: #00f0ff;
+    --accent2: #7b61ff;
+    --accent3: #ff6b6b;
+    --text: #e0eaff;
+    --muted: #5a6a8a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(0,240,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb1 { width: 400px; height: 400px; background: var(--accent); top: -100px; right: -100px; animation: drift 8s ease-in-out infinite alternate; }
+  .orb2 { width: 300px; height: 300px; background: var(--accent2); bottom: 100px; left: -100px; animation: drift 10s ease-in-out infinite alternate-reverse; }
+
+  @keyframes drift {
+    from { transform: translate(0, 0); }
+    to { transform: translate(40px, 30px); }
+  }
+
+  /* Header */
+  header {
+    position: relative;
+    z-index: 1;
+    padding: 60px 40px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,240,255,0.08);
+    border: 1px solid rgba(0,240,255,0.2);
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .logo-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    animation: fadeDown 0.6s 0.1s ease both;
+    background: linear-gradient(135deg, #ffffff 0%, var(--accent) 50%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 16px;
+    font-weight: 400;
+    animation: fadeDown 0.6s 0.2s ease both;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Main content */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 24px;
+    display: grid;
+    gap: 32px;
+  }
+
+  /* Section Cards */
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.6s ease both;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .section-card:hover {
+    border-color: rgba(0,240,255,0.3);
+    transform: translateY(-2px);
+  }
+
+  .section-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .section-card:hover::before { opacity: 1; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-card:nth-child(1) { animation-delay: 0.1s; }
+  .section-card:nth-child(2) { animation-delay: 0.2s; }
+  .section-card:nth-child(3) { animation-delay: 0.3s; }
+  .section-card:nth-child(4) { animation-delay: 0.4s; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .icon-cyan { background: rgba(0,240,255,0.1); border: 1px solid rgba(0,240,255,0.2); }
+  .icon-purple { background: rgba(123,97,255,0.1); border: 1px solid rgba(123,97,255,0.2); }
+  .icon-red { background: rgba(255,107,107,0.1); border: 1px solid rgba(255,107,107,0.2); }
+  .icon-green { background: rgba(0,255,150,0.1); border: 1px solid rgba(0,255,150,0.2); }
+
+  .card-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .card-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 2px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* Links grid */
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+  }
+
+  .link-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .link-item:hover {
+    background: rgba(0,240,255,0.06);
+    border-color: rgba(0,240,255,0.3);
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  .link-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* Steps */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    color: #000;
+  }
+
+< truncated lines 265-337 >
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .social-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0,240,255,0.3);
+    background: rgba(0,240,255,0.05);
+  }
+
+  .social-icon {
+    font-size: 28px;
+  }
+
+  .social-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .social-handle {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* Announcement */
+  .announcement {
+    padding: 16px 20px;
+    background: rgba(255,107,107,0.06);
+    border: 1px solid rgba(255,107,107,0.2);
+    border-radius: 10px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .announce-icon { font-size: 20px; flex-shrink: 0; }
+
+  .announce-text h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .announce-text p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .tag-cyan { background: rgba(0,240,255,0.1); color: var(--accent); border: 1px solid rgba(0,240,255,0.2); }
+  .tag-purple { background: rgba(123,97,255,0.1); color: var(--accent2); border: 1px solid rgba(123,97,255,0.2); }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+  }
+
+  footer span { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="glow-orb orb1"></div>
+<div class="glow-orb orb2"></div>
+
+<header>
+  <div class="logo-badge">OG COMMUNITY HUB</div>
+  <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:16px; animation: fadeDown 0.6s 0.05s ease both;">
+    <div style="height:1px; width:40px; background:linear-gradient(90deg, transparent, #00f0ff);"></div>
+    <span style="font-family:'Space Mono',monospace; font-size:13px; letter-spacing:4px; font-weight:700; background:linear-gradient(135deg, #00f0ff, #7b61ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-transform:uppercase;">✦ SAIFUL ✦</span>
+    <div style="height:1px; width:40px; background:linear-gradient(90deg, #7b61ff, transparent);"></div>
+  </div>
+  <h1>OpenGradient</h1>
+  <p class="subtitle">Your complete resource guide for the OpenGradient community</p>
+</header>
+
+<main>
+
+  <!-- Important Links -->
+  <div class="section-card">
+    <div class="card-header">
+      <div class="card-icon icon-cyan">🔗</div>
+      <div>
+        <div class="card-title">Community Links</div>
+        <div class="card-desc">// all important links in one place</div>
+      </div>
+    </div>
+    <div class="links-grid">
+      <a href="https://opengradient.ai" target="_blank" class="link-item">
+        <div class="link-dot"></div> Official Website
+      </a>
+      <a href="https://discord.gg/ExSAsBz2h" target="_blank" class="link-item">
+        <div class="link-dot"></div> Discord Server
+      </a>
+      <a href="https://twitter.com/opengradient" target="_blank" class="link-item">
+        <div class="link-dot"></div> X (Twitter)
+      </a>
+      <a href="https://docs.opengradient.ai" target="_blank" class="link-item">
+        <div class="link-dot"></div> Documentation
+      </a>
+      <a href="https://t.me/OpenGradientOG" target="_blank" class="link-item">
+        <div class="link-dot"></div> Telegram
+      </a>
+      <a href="https://github.com/opengradient" target="_blank" class="link-item">
+        <div class="link-dot"></div> GitHub
+      </a>
+    </div>
+  </div>
+
+  <!-- How to Join -->
+  <div class="section-card">
+    <div class="card-header">
+      <div class="card-icon icon-purple">🚀</div>
+      <div>
+        <div class="card-title">How to Join</div>
+        <div class="card-desc">// step-by-step onboarding guide</div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h4>Visit the Official Website</h4>
+          <p>Go to opengradient.ai and explore what OpenGradient is all about — AI infrastructure on-chain.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h4>Join the Discord</h4>
+          <p>Join the official Discord server to connect with the community, get updates, and ask questions.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h4>Follow on X (Twitter)</h4>
+          <p>Follow @opengradient for the latest announcements, alpha drops, and community events.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h4>Read the Docs</h4>
+          <p>Explore the documentation to understand how to build with OpenGradient and contribute to the ecosystem.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <h4>Start Contributing</h4>
+          <p>Participate in discussions, create content, build projects, and become an OG community member!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section-card">
+    <div class="card-header">
+      <div class="card-icon icon-green">❓</div>
+      <div>
+        <div class="card-title">FAQ</div>
+        <div class="card-desc">// frequently asked questions</div>
+      </div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">What is OpenGradient? <span>+</span></div>
+        <div class="faq-a">OpenGradient is a decentralized AI infrastructure platform that enables on-chain AI model execution, bringing machine learning capabilities to the blockchain ecosystem.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">How do I become an OG Community Member? <span>+</span></div>
+        <div class="faq-a">Join the Discord, follow on social media, contribute content, build projects, and actively participate in community discussions. The more you contribute, the more recognized you become!</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">What are the community rewards? <span>+</span></div>
+        <div class="faq-a">Community members can earn recognition, early access to features, and potential token rewards by contributing quality content, builds, and support to the ecosystem.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">How to submit community contributions? <span>+</span></div>
+        <div class="faq-a">Submit your contributions through the official community portal with your content links, build URLs, and proof of community support activities.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">Is OpenGradient open source? <span>+</span></div>
+        <div class="faq-a">Yes! OpenGradient has open source components available on GitHub. Developers are encouraged to explore, contribute, and build on top of the protocol.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Social Media -->
+  <div class="section-card">
+    <div class="card-header">
+      <div class="card-icon icon-red">📢</div>
+      <div>
+        <div class="card-title">Social Media</div>
+        <div class="card-desc">// stay connected everywhere</div>
+      </div>
+    </div>
+
+    <div class="announcement">
+      <div class="announce-icon">📣</div>
+      <div class="announce-text">
+        <h4>Stay Updated!</h4>
+        <p>Follow all official channels to never miss announcements, airdrops, or community events from OpenGradient.</p>
+      </div>
+    </div>
+
+    <div class="social-grid">
+      <a href="https://twitter.com/opengradient" target="_blank" class="social-card">
+        <div class="social-icon">𝕏</div>
+        <div class="social-name">X / Twitter</div>
+        <div class="social-handle">@opengradient</div>
+      </a>
+      <a href="https://discord.gg/ExSAsBz2h" target="_blank" class="social-card">
+        <div class="social-icon">💬</div>
+        <div class="social-name">Discord</div>
+        <div class="social-handle">Join Server</div>
+      </a>
+      <a href="https://t.me/OpenGradientOG" target="_blank" class="social-card">
+        <div class="social-icon">✈️</div>
+        <div class="social-name">Telegram</div>
+        <div class="social-handle">@opengradient</div>
+      </a>
+      <a href="https://github.com/opengradient" target="_blank" class="social-card">
+        <div class="social-icon">⌨️</div>
+        <div class="social-name">GitHub</div>
+        <div class="social-handle">opengradient</div>
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Built with ❤️ by <span style="font-size:1rem; font-weight:800; letter-spacing:3px; background: linear-gradient(135deg, #00f0ff, #7b61ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-transform:uppercase;">✦ SAIFUL ✦</span> · OpenGradient Community Hub · 2025
+</footer>
+
+</body>
+</html>
